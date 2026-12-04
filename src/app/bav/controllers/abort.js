@@ -24,16 +24,14 @@ class AbortController extends BaseController {
       ...createPersonalDataHeaders(`${API.BASE_URL}${API.PATHS.ABORT}`, req),
     };
 
-    const response = await req.axios.post(
-      `${API.PATHS.ABORT}`,
-      { reason: "session_expired" },
-      {
-        headers,
-      },
-    );
+    const response = await req.customFetch(`${API.PATHS.ABORT}`, {
+      method: "POST",
+      headers,
+      jsonBody: { reason: "session_expired" },
+    });
 
-    if (response.status === 200 && response.headers.location) {
-      const REDIRECT_URL = decodeURIComponent(response.headers.location);
+    if (response.status === 200 && response.headers.get("location")) {
+      const REDIRECT_URL = decodeURIComponent(response.headers.get("location"));
       const message = "Session aborted successfully - now redirecting";
       const metadata = {
         location: REDIRECT_URL,
