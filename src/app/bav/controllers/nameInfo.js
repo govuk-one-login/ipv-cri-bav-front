@@ -8,8 +8,8 @@ const {
 class NameInfoController extends BaseController {
   async saveValues(req, res, next) {
     try {
-      const encryptedJSON = await this.getNameInfo(req.axios, req);
-      const key = await this.getDecryptKey(req.axios, req);
+      const encryptedJSON = await this.getNameInfo(req.customFetch, req);
+      const key = await this.getDecryptKey(req.customFetch, req);
       const decryptKey = new rsa(key);
       const decryptedJSON = decryptKey.decrypt(encryptedJSON, "utf8");
       const decryptedObject = JSON.parse(decryptedJSON);
@@ -24,7 +24,7 @@ class NameInfoController extends BaseController {
     super.saveValues(req, res, next);
   }
 
-  async getNameInfo(axios, req) {
+  async getNameInfo(customFetch, req) {
     const headers = {
       "x-govuk-signin-session-id": req.session.tokenId,
       ...createPersonalDataHeaders(
@@ -32,23 +32,27 @@ class NameInfoController extends BaseController {
         req,
       ),
     };
-    const res = await axios.get(`${API.PATHS.GET_NAME_INFO}`, {
+    const res = await customFetch(`${API.PATHS.GET_NAME_INFO}`, {
+      method: "GET",
       headers,
     });
-    return res.data;
+    const data = await res.text();
+    return data;
   }
 
-  async getDecryptKey(axios, req) {
+  async getDecryptKey(customFetch, req) {
     const headers = {
       ...createPersonalDataHeaders(
         `${API.BASE_URL}${API.PATHS.GET_NAME_INFO_DECRYPT_KEY}`,
         req,
       ),
     };
-    const res = await axios.get(`${API.PATHS.GET_NAME_INFO_DECRYPT_KEY}`, {
+    const res = await customFetch(`${API.PATHS.GET_NAME_INFO_DECRYPT_KEY}`, {
+      method: "GET",
       headers,
     });
-    return res.data.key;
+    const data = await res.json();
+    return data.key;
   }
 }
 

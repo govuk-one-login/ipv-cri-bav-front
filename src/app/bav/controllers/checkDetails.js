@@ -34,14 +34,14 @@ class CheckDetailsController extends BaseController {
         ),
         account_number: req.sessionModel.get("accountNumber"),
       };
-      await this.saveBavData(req.axios, bavData, req);
+      await this.saveBavData(req.customFetch, bavData, req);
       callback();
     } catch (error) {
       callback(error);
     }
   }
 
-  async saveBavData(axios, bavData, req) {
+  async saveBavData(customFetch, bavData, req) {
     const headers = {
       "x-govuk-signin-session-id": req.session.tokenId,
       ...createPersonalDataHeaders(
@@ -50,18 +50,22 @@ class CheckDetailsController extends BaseController {
       ),
     };
 
-    const res = await axios.post(`${API.PATHS.SAVE_BAVDATA}`, bavData, {
+    const res = await customFetch(`${API.PATHS.SAVE_BAVDATA}`, {
+      method: "POST",
       headers,
+      jsonBody: bavData,
     });
 
-    if (res.data.attemptCount) {
-      req.sessionModel.set("attemptCount", res.data.attemptCount);
+    const data = await res.json();
+
+    if (data.attemptCount) {
+      req.sessionModel.set("attemptCount", data.attemptCount);
     } else {
       // Reset the attemptCount if it in not included in the response
       req.sessionModel.set("attemptCount", undefined);
     }
 
-    return res.data;
+    return data;
   }
 }
 
