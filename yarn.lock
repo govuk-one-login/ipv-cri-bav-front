@@ -872,13 +872,13 @@
     "@eslint/core" "^1.2.1"
     levn "^0.4.1"
 
-"@govuk-one-login/di-ipv-cri-common-express@15.2.1":
-  version "15.2.1"
-  resolved "https://registry.yarnpkg.com/@govuk-one-login/di-ipv-cri-common-express/-/di-ipv-cri-common-express-15.2.1.tgz#f1c899522b9732f6492821c1040dd4c931079150"
-  integrity sha512-e69d/i8Nx55xxe4rj8NFmMkQaSf9KLjuroG6+Hu4TzX5uxOKMesbQGFbjdHqfoicE0di3wMC/+cmzLjSCphURQ==
+"@govuk-one-login/di-ipv-cri-common-express@16.2.5":
+  version "16.2.5"
+  resolved "https://registry.yarnpkg.com/@govuk-one-login/di-ipv-cri-common-express/-/di-ipv-cri-common-express-16.2.5.tgz#457e398ab8b2a57e1937c28bed94bf2e872b4d82"
+  integrity sha512-f0ZTqoW8f1rOFzsZX/oEAux2BA3yuL0ZrW6Tpdmkz1qfxQdOYv3p5pKaZ+8hlJPis6zRHT3U/VdnyV4urOwzXw==
   dependencies:
     async "3.2.6"
-    body-parser "1.20.6"
+    body-parser "1.20.8"
     compression "1.8.1"
     connect-redis "6.1.3"
     cookie-parser "1.4.7"
@@ -890,7 +890,7 @@
     helmet "8.1.0"
     hmpo-config "4.0.0"
     hmpo-i18n "7.0.1"
-    hmpo-logger "7.0.1"
+    hmpo-logger "8.0.3"
     i18next "23.8.1"
     i18next-fs-backend "2.6.6"
     i18next-http-middleware "3.9.7"
@@ -2217,10 +2217,10 @@ binary-extensions@^2.0.0:
   resolved "https://registry.yarnpkg.com/binary-extensions/-/binary-extensions-2.3.0.tgz#f6e14a97858d327252200242d4ccfe522c445522"
   integrity sha512-Ceh+7ox5qe7LJuLHoY0feh3pHuUDHAcRUeyL2VYghZwfpkNIy/+8Ocg0a3UuSoYzavmylwuLWQOf3hl0jjMMIw==
 
-body-parser@1.20.6:
-  version "1.20.6"
-  resolved "https://registry.yarnpkg.com/body-parser/-/body-parser-1.20.6.tgz#60c789c78e0992d906da0a29d71ae01d15c1ed76"
-  integrity sha512-p5tAzS57i5MV9fZFDj9LeIiTZEufbSe2eDozP+ElheSUq1m74CRq1jI4mYNDdVs9vQztXFLuk/Gd6BWTdwRJ5g==
+body-parser@1.20.8:
+  version "1.20.8"
+  resolved "https://registry.yarnpkg.com/body-parser/-/body-parser-1.20.8.tgz#328d51ce46cb19c983f3d9661016df2765283a37"
+  integrity sha512-JNcyFQ64OiijEkPzUBTCe+hyPXUD/3LEldGQ6iF5LR1w00mx9o7xtDWHXBY2iItjdCFGoilOLNQbH943ut7pHA==
   dependencies:
     bytes "~3.1.2"
     content-type "~1.0.5"
@@ -2230,7 +2230,7 @@ body-parser@1.20.6:
     http-errors "~2.0.1"
     iconv-lite "~0.4.24"
     on-finished "~2.4.1"
-    qs "~6.15.1"
+    qs "~6.16.0"
     raw-body "~2.5.3"
     type-is "~1.6.18"
     unpipe "~1.0.0"
@@ -3386,7 +3386,7 @@ glob-parent@~5.1.2:
   dependencies:
     is-glob "^4.0.1"
 
-glob@^10.2.6, glob@^10.5.0:
+glob@^10.5.0:
   version "10.5.0"
   resolved "https://registry.yarnpkg.com/glob/-/glob-10.5.0.tgz#8ec0355919cd3338c28428a23d4f24ecc5fe738c"
   integrity sha512-DfXN8DfhJ7NH3Oe7cFmu3NCu1wKbkReJ8TorzSAFbSKrlNaQSKfIzqYqVY8zlbs2NLBbWpRiU52GX2PbaBVNkg==
@@ -3578,15 +3578,15 @@ hmpo-i18n@7.0.1:
     js-yaml "^4.1.0"
     lodash "^4.17.21"
 
-hmpo-logger@7.0.1:
-  version "7.0.1"
-  resolved "https://registry.yarnpkg.com/hmpo-logger/-/hmpo-logger-7.0.1.tgz#e47427268573868fb1fad7fcf146e3e58ba0c012"
-  integrity sha512-s/zzCel2nVAWXHFINuBzBM/D1sQ0NuqMI7oPKk5WsXJo3AocFdDopPkcpc6HHfYW/6DsWBdSJOEks2PA1vj3RQ==
+hmpo-logger@8.0.3:
+  version "8.0.3"
+  resolved "https://registry.yarnpkg.com/hmpo-logger/-/hmpo-logger-8.0.3.tgz#d6cb9150a9266973db8a447c033a53b8e8d3b3f7"
+  integrity sha512-65poXV0ta9rkT4QZxzkiGrq9ALlAH6i/v8MM+e9iEvTgsRLEISwxAOizyGFXUZbLghw5ZH9KJbfmbw0inN59Dw==
   dependencies:
     chalk "^4.1.2"
-    debug "^4.3.4"
+    debug "^4.3.7"
     deep-clone-merge "^1.5.5"
-    glob "^10.2.6"
+    glob "^11.0.0"
     on-finished "^2.4.1"
     on-headers "^1.0.2"
     sort-object-keys "^1.1.3"
@@ -5304,13 +5304,6 @@ playwright@1.65.1:
   dependencies:
     playwright-core "1.65.1"
 
-playwright@1.65.1:
-  version "1.65.1"
-  resolved "https://registry.yarnpkg.com/playwright/-/playwright-1.65.1.tgz#e6a96dacf283226155c38e93617076859ec53e70"
-  integrity sha512-vJ1FuoOrNwOKHUIVEvSt3jT1L+wjjDpwhwIstKtfvTh8XIG4FG4bIFuvNdMxi81LGfAhUgUZleVFaOLY4RIUUw==
-  dependencies:
-    playwright-core "1.65.1"
-
 prelude-ls@^1.2.1:
   version "1.2.1"
   resolved "https://registry.yarnpkg.com/prelude-ls/-/prelude-ls-1.2.1.tgz#debc6489d7a6e6b0e7611888cec880337d316396"
@@ -5407,14 +5400,6 @@ pure-rand@^7.0.0:
   version "7.0.1"
   resolved "https://registry.yarnpkg.com/pure-rand/-/pure-rand-7.0.1.tgz#6f53a5a9e3e4a47445822af96821ca509ed37566"
   integrity sha512-oTUZM/NAZS8p7ANR3SHh30kXB+zK2r2BPcEn/awJIbOvq82WoMN4p62AWWp3Hhw50G0xMsw1mhIBLqHw64EcNQ==
-
-qs@~6.15.1:
-  version "6.15.4"
-  resolved "https://registry.yarnpkg.com/qs/-/qs-6.15.4.tgz#0790fb6d67f3ea22bc3b8b7367e19e1294dafcd1"
-  integrity sha512-d1zNHS+ltAfSgTmYjzXXH9gy9d6pEb33n0ZtUUkukA8UHhFSjv2mSYRiePyjbRiJh0g5sFJbMdAtMIg01Xf5/w==
-  dependencies:
-    es-define-property "^1.0.1"
-    side-channel "^1.1.1"
 
 qs@~6.16.0:
   version "6.16.2"
