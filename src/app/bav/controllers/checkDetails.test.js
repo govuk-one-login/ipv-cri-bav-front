@@ -1,10 +1,7 @@
 const BaseController = require("hmpo-form-wizard").Controller;
 const CheckDetailsController = require("./checkDetails");
 const { setupDefaultMocks } = require("../../../../test/utils/test-helpers");
-const axios = require("axios");
 const { API } = require("../../../lib/config");
-
-jest.mock("axios");
 
 describe("CheckDetailsController", () => {
   let checkDetailsController;
@@ -35,16 +32,16 @@ describe("CheckDetailsController", () => {
 
   describe("#saveValues", () => {
     it("should save the BAV data", async () => {
-      jest.spyOn(req.axios, "post");
       jest.spyOn(req.sessionModel, "get").mockReturnValueOnce("00-00-00");
       jest.spyOn(req.sessionModel, "get").mockReturnValueOnce("1234567");
 
       await checkDetailsController.saveValues(req, res, callback);
 
-      expect(req.axios.post).toHaveBeenCalledWith(
+      expect(req.customFetch).toHaveBeenCalledWith(
         `${API.PATHS.SAVE_BAVDATA}`,
-        { sort_code: "000000", account_number: "1234567" },
         {
+          method: "POST",
+          jsonBody: { sort_code: "000000", account_number: "1234567" },
           headers: {
             "txma-audit-encoded": "dummy-txma-header",
             "x-govuk-signin-session-id": req.session.tokenId,
@@ -56,28 +53,28 @@ describe("CheckDetailsController", () => {
 
   describe("#saveBavData", () => {
     it("should increment the attemptCount sessionModel property when attemptCount returned in API call", async () => {
-      axios.post.mockResolvedValue({
-        data: {
+      req.customFetch.mockResolvedValue({
+        json: jest.fn().mockResolvedValue({
           message: "Success",
           attemptCount: 1,
-        },
+        }),
       });
 
       const bavData = {};
-      await checkDetailsController.saveBavData(axios, bavData, req);
+      await checkDetailsController.saveBavData(req.customFetch, bavData, req);
 
       expect(req.sessionModel.get("attemptCount")).toEqual(1);
     });
 
     it("should return undefined for attemptCount sessionModel property when attemptCount returned in API call as undefined", async () => {
-      axios.post.mockResolvedValue({
-        data: {
+      req.customFetch.mockResolvedValue({
+        json: jest.fn().mockResolvedValue({
           message: "Success",
-        },
+        }),
       });
 
       const bavData = {};
-      await checkDetailsController.saveBavData(axios, bavData, req);
+      await checkDetailsController.saveBavData(req.customFetch, bavData, req);
 
       expect(req.sessionModel.get("attemptCount")).toEqual(undefined);
     });
