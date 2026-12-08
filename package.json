@@ -76,6 +76,7 @@
     "@govuk-one-login/frontend-vital-signs": "0.1.4",
     "ajv": "8.20.0",
     "ajv-formats": "3.0.1",
+    "aws-sigv4-fetch": "5.0.2",
     "aws4-axios": "3.4.0",
     "axios": "1.20.0",
     "connect-dynamodb": "3.0.5",
