@@ -25,25 +25,32 @@ When(
   "the userInfo endpoint is initiated",
   { timeout: 2 * 50000 },
   async function () {
-    const axios = require("axios");
+    const commonExpress = require("@govuk-one-login/di-ipv-cri-common-express");
+    const customFetch= commonExpress.lib.customFetch;
     const baseUrl = process.env.API_BASE_URL;
     const stubUrl = process.env.IPV_STUB_URL;
-    const authGetRequest = await axios.get(`${baseUrl}/authorization`, {
-      headers: { "session-id": this.sessionId },
-    });
-    const requestTokenRequest = await axios.post(
-      `${stubUrl}generate-token-request`,
-    );
-    const tokenPostRequest = await axios.post(
-      `${baseUrl}/token`,
-      `code=${authGetRequest.data.authorizationCode.value}&grant_type=authorization_code&redirect_uri=${authGetRequest.data.redirect_uri}&client_assertion_type=urn:ietf:params:oauth:client-assertion-type:jwt-bearer&client_assertion=${requestTokenRequest.data}`,
-      { headers: { "Content-Type": "text/plain" } },
-    );
-    this.userInfoPostRequest = await axios.post(`${baseUrl}/userinfo`, null, {
-      headers: {
-        Authorization: `Bearer ${tokenPostRequest.data.access_token}`,
-      },
-    });
+    const authGetRequest = await customFetch(`${baseUrl}/authorization`, {
+  method: "GET",
+  headers: {
+    "session-id": this.sessionId,
+  },
+});
+    const requestTokenRequest = await customFetch(`${stubUrl}generate-token-request`, {
+  method: "POST",
+});
+    const tokenPostRequest = await customFetch(`${baseUrl}/token`, {
+  method: "POST",
+  headers: {
+    "Content-Type": "text/plain",
+  },
+  jsonBody: `code=${authGetRequest.authorizationCode.value}&grant_type=authorization_code&redirect_uri=${authGetRequest.redirect_uri}&client_assertion_type=urn:ietf:params:oauth:client-assertion-type:jwt-bearer&client_assertion=${requestTokenRequest}`,
+});
+    this.userInfoPostRequest = await customFetch(`${baseUrl}/userinfo`, {
+  method: "POST",
+  headers: {
+    Authorization: `Bearer ${tokenPostRequest.access_token}`,
+  },
+});
   },
 );
 
