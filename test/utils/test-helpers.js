@@ -5,7 +5,7 @@ function setupDefaultMocks() {
   const req = {
     form: { values: {} },
     headers: { "txma-audit-encoded": "dummy-txma-header" },
-    axios: {
+    customFetch: {
       get: jest.fn(),
       post: jest.fn(),
     },
