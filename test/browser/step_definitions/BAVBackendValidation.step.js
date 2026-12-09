@@ -1,6 +1,15 @@
 const { When, Then } = require("@cucumber/cucumber");
 const TestHarness = require("../support/TestHarness");
 const { expect } = require("@playwright/test");
+async function customFetch(url, options) {
+  const response = await fetch(url, options);
+
+  if (!response.ok) {
+    throw new Error(`HTTP ${response.status} ${response.statusText}`);
+  }
+
+  return response;
+}
 
 When(
   "the users session details are fetched the sessionTable using {string}",
@@ -25,8 +34,6 @@ When(
   "the userInfo endpoint is initiated",
   { timeout: 2 * 50000 },
   async function () {
-    const commonExpress = require("@govuk-one-login/di-ipv-cri-common-express");
-    const customFetch = commonExpress.lib.customFetch;
     const baseUrl = process.env.API_BASE_URL;
     const stubUrl = process.env.IPV_STUB_URL;
     const authGetRequest = await customFetch(`${baseUrl}/authorization`, {
