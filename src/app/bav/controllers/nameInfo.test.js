@@ -36,23 +36,36 @@ describe("NameInfoController", () => {
 
   describe("saveValues", () => {
     it("should retrieve, decrypt and save fullName info to sessionModel", async () => {
-      req.axios.get.mockReturnValue({ data: {} });
+      const encryptedResponse = {
+        text: jest.fn().mockResolvedValue("encrypted-name"),
+      };
+
+      const decryptKeyResponse = {
+        json: jest.fn().mockResolvedValue({ key: "dummy-key" }),
+      };
+
+      req.customFetch
+        .mockResolvedValueOnce(encryptedResponse)
+        .mockResolvedValueOnce(decryptKeyResponse);
+
       var decryptedName = "Jason Smith";
 
       await nameInfoController.saveValues(req, res, next);
 
       const fullName = req.sessionModel.get("fullName");
       expect(fullName).toEqual(decryptedName);
-      expect(req.axios.get).toHaveBeenNthCalledWith(1, GET_NAME_INFO, {
+      expect(req.customFetch).toHaveBeenNthCalledWith(1, GET_NAME_INFO, {
+        method: "GET",
         headers: {
           "txma-audit-encoded": "dummy-txma-header",
           "x-govuk-signin-session-id": req.session.tokenId,
         },
       });
-      expect(req.axios.get).toHaveBeenNthCalledWith(
+      expect(req.customFetch).toHaveBeenNthCalledWith(
         2,
         GET_NAME_INFO_DECRYPT_KEY,
         {
+          method: "GET",
           headers: {
             "txma-audit-encoded": "dummy-txma-header",
           },

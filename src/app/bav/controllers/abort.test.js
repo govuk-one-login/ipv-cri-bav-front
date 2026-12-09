@@ -30,21 +30,19 @@ describe("AbortController", () => {
     it("should call abort endpoint successfully", async () => {
       await abortController.saveValues(req, res, next);
       expect(next).toHaveBeenCalledTimes(1);
-      expect(req.axios.post).toHaveBeenCalledWith(
-        ABORT,
-        { reason: "session_expired" },
-        {
-          headers: {
-            "txma-audit-encoded": "dummy-txma-header",
-            "x-govuk-signin-session-id": req.session.tokenId,
-          },
+      expect(req.customFetch).toHaveBeenCalledWith(ABORT, {
+        method: "POST",
+        jsonBody: { reason: "session_expired" },
+        headers: {
+          "txma-audit-encoded": "dummy-txma-header",
+          "x-govuk-signin-session-id": req.session.tokenId,
         },
-      );
+      });
     });
 
-    it("should handle Axios failure and call 'next' with the error", async () => {
-      const error = new Error("Axios request failed");
-      req.axios.post = jest.fn().mockRejectedValue(error);
+    it("should handle API call failure and call 'next' with the error", async () => {
+      const error = new Error("Async error message");
+      req.customFetch = jest.fn().mockRejectedValue(error);
 
       await abortController.saveValues(req, res, next);
       expect(next).toHaveBeenCalledTimes(1);
