@@ -35,7 +35,7 @@ ajv.addSchema(
 AjvFormats(ajv);
 
 module.exports = class TestHarness {
-  constructor(baseUrl) {
+  constructor(baseUrl = process.env["TEST_HARNESS_URL"]) {
     this.baseUrl = baseUrl;
     this.signedFetch = createSignedFetcher({
       service: "execute-api",
