@@ -36,27 +36,31 @@ When(
   async function () {
     const baseUrl = process.env.API_BASE_URL;
     const stubUrl = process.env.IPV_STUB_URL;
-    const authGetRequest = await (await customFetch(`${baseUrl}/authorization`, {
-  method: "GET",
-  headers: { "session-id": this.sessionId },
-})).json();
+    const authGetRequest = await (
+      await customFetch(`${baseUrl}/authorization`, {
+        method: "GET",
+        headers: { "session-id": this.sessionId },
+      })
+    ).json();
 
-const requestTokenRequest = await (await customFetch(
-  `${stubUrl}generate-token-request`,
-  { method: "POST" },
-)).text();
+    const requestTokenRequest = await (
+      await customFetch(`${stubUrl}generate-token-request`, { method: "POST" })
+    ).text();
 
-const tokenPostRequest = await (await customFetch(`${baseUrl}/token`, {
-  method: "POST",
-  headers: { "Content-Type": "text/plain" },
-  body: `code=${authGetRequest.authorizationCode.value}&grant_type=authorization_code&redirect_uri=${authGetRequest.redirect_uri}&client_assertion_type=urn:ietf:params:oauth:client-assertion-type:jwt-bearer&client_assertion=${requestTokenRequest}`,
-})).json();
+    const tokenPostRequest = await (
+      await customFetch(`${baseUrl}/token`, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain" },
+        body: `code=${authGetRequest.authorizationCode.value}&grant_type=authorization_code&redirect_uri=${authGetRequest.redirect_uri}&client_assertion_type=urn:ietf:params:oauth:client-assertion-type:jwt-bearer&client_assertion=${requestTokenRequest}`,
+      })
+    ).json();
 
-this.userInfoPostRequest = await (await customFetch(`${baseUrl}/userinfo`, {
-  method: "POST",
-  headers: { Authorization: `Bearer ${tokenPostRequest.access_token}` },
-})).json();
-
+    this.userInfoPostRequest = await (
+      await customFetch(`${baseUrl}/userinfo`, {
+        method: "POST",
+        headers: { Authorization: `Bearer ${tokenPostRequest.access_token}` },
+      })
+    ).json();
   },
 );
 
